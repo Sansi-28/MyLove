@@ -1,0 +1,22 @@
+{
+  "name": "My Love 💕 Kaju & Santosh",
+  "short_name": "My Love",
+  "description": "A love app made with all my heart for Kaju 💕",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fff0f5",
+  "theme_color": "#ff69b4",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "images/couple_hero.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "images/couple_hero.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
