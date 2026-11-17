@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#ff69b4">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="description" content="A love app made with all my heart for Kaju 💕 - From Santosh">
+  <title>My Love 💕 Kaju & Santosh</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="images/couple_hero.jpg">
+  <link rel="apple-touch-icon" href="images/couple_hero.jpg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ═══ Splash Screen ═══ -->
+  <div class="splash-screen" id="splashScreen">
+    <div class="splash-heart">💕</div>
+    <div class="splash-text">Kaju & Santosh</div>
+    <div class="splash-subtext">Made with love, just for you 🌸</div>
+  </div>
+
+  <!-- ═══ Background Particles ═══ -->
+  <div class="bg-particles">
+    <div class="particle">💗</div>
+    <div class="particle">🌸</div>
+    <div class="particle">✨</div>
+    <div class="particle">💕</div>
+    <div class="particle">🌷</div>
+    <div class="particle">💖</div>
+    <div class="particle">🌺</div>
+    <div class="particle">💝</div>
+    <div class="particle">🌼</div>
+    <div class="particle">💞</div>
+  </div>
+
+  <!-- ═══ Notification Popup ═══ -->
+  <div class="notification-popup" id="notificationPopup">
+    <img class="notification-popup-image" id="notifImage" src="" alt="Love notification">
+    <div class="notification-popup-title" id="notifTitle"></div>
+    <div class="notification-popup-text" id="notifText"></div>
+    <button class="notification-popup-close" onclick="closeNotifPopup()">Got it, love! 💕</button>
+  </div>
+
+  <!-- ═══ Fullscreen Love Animation Container ═══ -->
+  <div class="fullscreen-love-anim" id="loveAnimContainer"></div>
+
+  <!-- ═══ Image Viewer Modal ═══ -->
+  <div class="image-viewer" id="imageViewer" onclick="closeImageViewer()">
+    <button class="image-viewer-close" aria-label="Close">✕</button>
+    <img id="viewerImage" src="" alt="Full view">
+  </div>
+
+  <!-- ═══ Toast ═══ -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ═══ Main App ═══ -->
+  <div class="app-container">
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-title">
+        <span class="heart-icon">💕</span>
+        Kaju & Santosh
+      </div>
+      <div class="header-badge" id="headerBadge">Forever 💗</div>
+    </header>
+
+    <!-- ═══ HOME ═══ -->
+    <section class="page-section active" id="pageHome">
+
+      <!-- Hero Card -->
+      <div class="hero-card">
+        <div class="hero-image-wrapper">
+          <img src="images/couple_hero.jpg" alt="Kaju & Santosh" id="heroImage">
+          <div class="hero-image-overlay">
+            <div class="hero-greeting" id="heroGreeting">Good Morning, Kaju! 🌅</div>
+          </div>
+        </div>
+        <div class="hero-content">
+          <!-- Love Counter -->
+          <div class="love-counter" id="loveCounter">
+            <div class="counter-item">
+              <span class="counter-value" id="counterDays">0</span>
+              <span class="counter-label">Days</span>
+            </div>
+            <div class="counter-item">
+              <span class="counter-value" id="counterHours">0</span>
+              <span class="counter-label">Hours</span>
+            </div>
+            <div class="counter-item">
+              <span class="counter-value" id="counterMins">0</span>
+              <span class="counter-label">Minutes</span>
+            </div>
+            <div class="counter-item">
+              <span class="counter-value" id="counterSecs">0</span>
+              <span class="counter-label">Seconds</span>
+            </div>
+          </div>
+          <div style="text-align: center; font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 8px;">
+            💞 Together in heart, always 💞
+          </div>
+        </div>
+      </div>
+
+      <!-- Birthday Countdown -->
+      <div class="birthday-countdown" id="birthdaySection">
+        <div class="birthday-title">🎂 Kaju's Birthday 🎂</div>
+        <div class="birthday-days" id="birthdayDays">0</div>
+        <div class="birthday-label">days until August 29 🎀</div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="quick-actions">
+        <div class="quick-action-btn" onclick="switchTab('notes')">
+          <span class="quick-action-icon">💌</span>
+          <span class="quick-action-label">Love Notes</span>
+        </div>
+        <div class="quick-action-btn" onclick="switchTab('love')">
+          <span class="quick-action-icon">🤗</span>
+          <span class="quick-action-label">Send Hug</span>
+        </div>
+        <div class="quick-action-btn" onclick="switchTab('gallery')">
+          <span class="quick-action-icon">📸</span>
+          <span class="quick-action-label">Our Gallery</span>
+        </div>
+        <div class="quick-action-btn" onclick="switchTab('mood')">
+          <span class="quick-action-icon">😊</span>
+          <span class="quick-action-label">Share Mood</span>
+        </div>
+      </div>
+
+      <!-- Daily Quote -->
+      <div class="love-note-card letter-style" style="margin-top: 20px;">
+        <div class="love-note-text" id="dailyQuote">"Loading today's love quote..."</div>
+        <div class="love-note-author">— For Kaju, with love 💕</div>
+      </div>
+
+    </section>
+
+    <!-- ═══ LOVE NOTES ═══ -->
+    <section class="page-section" id="pageNotes">
+      <div class="section-header">
+        <div class="section-title">💌 Love Notes</div>
+        <div class="section-subtitle">Little messages from my heart to yours</div>
+      </div>
+
+      <!-- Current Note Display -->
+      <div class="love-note-card" id="currentNote">
+        <div class="love-note-text" id="noteText">"Loading a love note..."</div>
+        <div class="love-note-author">— Santosh 💕</div>
+      </div>
+
+      <div class="note-actions">
+        <button class="note-action-btn" onclick="getNewNote()">
+          🔄 New Note
+        </button>
+        <button class="note-action-btn" onclick="saveNote()">
+          ❤️ Save
+        </button>
+        <button class="note-action-btn" onclick="shareNote()">
+          📤 Share
+        </button>
+      </div>
+
+      <!-- Saved Notes -->
+      <div id="savedNotesContainer" style="margin-top: 24px;"></div>
+
+      <!-- Write Custom Note -->
+      <div class="custom-note-form">
+        <div style="text-align: center; margin-bottom: 12px;">
+          <span style="font-family: 'Dancing Script', cursive; font-size: 1.2rem; color: var(--pink-600);">
+            ✍️ Write a Love Note
+          </span>
+        </div>
+        <textarea id="customNoteInput" placeholder="Dear Kaju, today I want you to know..."></textarea>
+        <button class="btn-primary" onclick="addCustomNote()">
+          💌 Send Love Note
+        </button>
+      </div>
+    </section>
+
+    <!-- ═══ GALLERY ═══ -->
+    <section class="page-section" id="pageGallery">
+      <div class="section-header">
+        <div class="section-title">📸 Our Gallery</div>
+        <div class="section-subtitle">Memories we cherish together</div>
+      </div>
+
+      <!-- Gallery Tabs -->
+      <div class="gallery-tabs">
+        <button class="gallery-tab active" onclick="filterGallery('all', this)">🌸 All</button>
+        <button class="gallery-tab" onclick="filterGallery('cute', this)">💕 Cute</button>
+        <button class="gallery-tab" onclick="filterGallery('us', this)">📷 Our Pics</button>
+        <button class="gallery-tab" onclick="filterGallery('generated', this)">✨ AI Art</button>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div class="gallery-grid" id="galleryGrid">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Upload Zone -->
+      <div class="upload-zone" id="uploadZone" onclick="document.getElementById('photoUpload').click()">
+        <div class="upload-zone-icon">📷✨</div>
+        <div class="upload-zone-text">Add a Photo</div>
+        <div class="upload-zone-sub">Tap to upload your favorite moments</div>
+        <input type="file" id="photoUpload" accept="image/*" style="display: none;" onchange="handlePhotoUpload(event)" multiple>
+      </div>
+    </section>
+
+    <!-- ═══ VIRTUAL LOVE ═══ -->
+    <section class="page-section" id="pageLove">
+      <div class="section-header">
+        <div class="section-title">💕 Virtual Love</div>
+        <div class="section-subtitle">Send hugs, kisses & love across the distance</div>
+      </div>
+
+      <div class="love-action-container">
+        <!-- Virtual Hug -->
+        <div class="love-action-card" onclick="sendVirtualLove('hug')">
+          <img src="images/virtual_hug.jpg" alt="Virtual Hug" class="love-action-image">
+          <div class="love-action-content">
+            <div class="love-action-title">🤗 Virtual Hug</div>
+            <div class="love-action-desc">Wrap her in warmth, even from miles away</div>
+            <button class="love-action-btn">Send Warm Hug 🤗</button>
+          </div>
+        </div>
+
+        <!-- Virtual Kiss -->
+        <div class="love-action-card" onclick="sendVirtualLove('kiss')">
+          <img src="images/virtual_kiss.jpg" alt="Virtual Kiss" class="love-action-image">
+          <div class="love-action-content">
+            <div class="love-action-title">😘 Virtual Kiss</div>
+            <div class="love-action-desc">Blow a kiss that travels through the screen</div>
+            <button class="love-action-btn">Send Sweet Kiss 😘</button>
+          </div>
+        </div>
+
+        <!-- Thinking of You -->
+        <div class="love-action-card" onclick="sendVirtualLove('thinking')">
+          <img src="images/thinking_of_you.jpg" alt="Thinking of You" class="love-action-image">
+          <div class="love-action-content">
+            <div class="love-action-title">💭 Thinking of You</div>
+            <div class="love-action-desc">Let her know she's always on your mind</div>
+            <button class="love-action-btn">Send Thoughts 💭</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Love Counter -->
+      <div class="love-note-card" style="margin-top: 20px; text-align: center;">
+        <div style="font-family: 'Dancing Script', cursive; font-size: 1.2rem; color: var(--pink-600); margin-bottom: 8px;">
+          💕 Love Sent Today
+        </div>
+        <div style="display: flex; justify-content: center; gap: 24px;">
+          <div><span style="font-size: 1.8rem;">🤗</span><div style="font-weight: 700; color: var(--pink-500);" id="hugCount">0</div></div>
+          <div><span style="font-size: 1.8rem;">😘</span><div style="font-weight: 700; color: var(--pink-500);" id="kissCount">0</div></div>
+          <div><span style="font-size: 1.8rem;">💭</span><div style="font-weight: 700; color: var(--pink-500);" id="thinkCount">0</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ MOOD SHARING ═══ -->
+    <section class="page-section" id="pageMood">
+      <div class="section-header">
+        <div class="section-title">😊 How are you feeling?</div>
+        <div class="section-subtitle">Share your mood with Santosh 💕</div>
+      </div>
+
+      <div class="mood-prompt">
+        <div class="mood-prompt-text">Hey Kaju, how's your day? 🌸</div>
+        <div class="mood-prompt-sub">Pick the emoji that fits your mood</div>
+      </div>
+
+      <div class="mood-grid" id="moodGrid">
+        <div class="mood-item" onclick="selectMood(this, '🥰', 'In Love')" data-mood="love">
+          <span class="mood-emoji">🥰</span>
+          <span class="mood-label">In Love</span>
+        </div>
+        <div class="mood-item" onclick="selectMood(this, '😊', 'Happy')" data-mood="happy">
+          <span class="mood-emoji">😊</span>
+          <span class="mood-label">Happy</span>
+        </div>
+        <div class="mood-item" onclick="selectMood(this, '🤗', 'Cozy')" data-mood="cozy">
+          <span class="mood-emoji">🤗</span>
+          <span class="mood-label">Cozy</span>
+        </div>
+        <div class="mood-item" onclick="selectMood(this, '😴', 'Sleepy')" data-mood="sleepy">
+          <span class="mood-emoji">😴</span>
+          <span class="mood-label">Sleepy</span>
+        </div>
+        <div class="mood-item" onclick="selectMood(this, '🥺', 'Miss You')" data-mood="missing">
+          <span class="mood-emoji">🥺</span>
+          <span class="mood-label">Miss You</span>
+        </div>
+        <div class="mood-item" onclick="selectMood(this, '😢', 'Sad')" data-mood="sad">
+          <span class="mood-emoji">😢</span>
+          <span class="mood-label">Sad</span>
+        </div>
+        <div class="mood-item" onclick="selectMood(this, '😤', 'Angry')" data-mood="angry">
+          <span class="mood-emoji">😤</span>
+          <span class="mood-label">Grumpy</span>
+        </div>
+        <div class="mood-item" onclick="selectMood(this, '🤒', 'Unwell')" data-mood="sick">
+          <span class="mood-emoji">🤒</span>
+          <span class="mood-label">Unwell</span>
+        </div>
+        <div class="mood-item" onclick="selectMood(this, '🎉', 'Excited')" data-mood="excited">
+          <span class="mood-emoji">🎉</span>
+          <span class="mood-label">Excited</span>
+        </div>
+      </div>
+
+      <!-- Mood Message -->
+      <div class="mood-message-box" id="moodMessageBox" style="display: none;">
+        <div style="font-family: 'Dancing Script', cursive; font-size: 1.1rem; color: var(--pink-600); margin-bottom: 10px;">
+          💬 Add a little message?
+        </div>
+        <textarea id="moodMessage" placeholder="Tell Santosh how you're feeling..."></textarea>
+        <button class="btn-primary" onclick="saveMood()">
+          💕 Share My Mood
+        </button>
+      </div>
+
+      <!-- Mood Response -->
+      <div id="moodResponse" style="display: none;"></div>
+
+      <!-- Mood History -->
+      <div class="mood-history" id="moodHistory">
+        <div class="mood-history-title">📅 Recent Moods</div>
+        <div id="moodHistoryList">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ SETTINGS ═══ -->
+    <section class="page-section" id="pageSettings">
+      <div class="section-header">
+        <div class="section-title">⚙️ Settings</div>
+        <div class="section-subtitle">Customize your love experience</div>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-group-title">🔔 Notifications</div>
+        
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-label">Good Morning 🌅</div>
+            <div class="setting-desc">Wake up with a love message at 7:00 AM</div>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="notifMorning" checked onchange="saveSettings()">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-label">Good Night 🌙</div>
+            <div class="setting-desc">Sweet dreams message at 10:00 PM</div>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="notifNight" checked onchange="saveSettings()">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-label">Random Love Notes 💌</div>
+            <div class="setting-desc">Surprise love notes throughout the day</div>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="notifRandom" checked onchange="saveSettings()">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-label">Thinking of You 💭</div>
+            <div class="setting-desc">Let her know you're thinking of her</div>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="notifThinking" checked onchange="saveSettings()">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-label">Daily Love Quote 💝</div>
+            <div class="setting-desc">A beautiful quote every afternoon</div>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="notifQuote" checked onchange="saveSettings()">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-group-title">💕 About This App</div>
+        <div style="text-align: center; padding: 16px 0;">
+          <div style="font-size: 3rem; margin-bottom: 8px;">💕</div>
+          <div style="font-family: 'Dancing Script', cursive; font-size: 1.4rem; color: var(--pink-600);">
+            Made with love for Kaju
+          </div>
+          <div style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 6px;">
+            By Santosh • With all my heart 🌸
+          </div>
+          <div style="font-size: 0.75rem; color: var(--text-light); margin-top: 12px;">
+            "Distance means so little when someone means so much"
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="requestNotificationPermission()" style="margin-bottom: 16px;">
+        🔔 Enable Notifications
+      </button>
+
+      <button class="btn-primary" onclick="installApp()" id="installBtn" style="background: linear-gradient(135deg, var(--lavender-300), var(--pink-400)); display: none;">
+        📱 Install App on Phone
+      </button>
+    </section>
+
+    <footer style="text-align: center; padding: 16px 12px 90px; font-size: 0.72rem; color: var(--text-light); opacity: 0.85;">
+      Disclaimer: This is an experimental and educational learning project, not intended for misuse.
+    </footer>
+
+  </div>
+
+  <!-- ═══ Bottom Navigation ═══ -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" onclick="switchTab('home')" data-tab="home">
+      <span class="nav-icon">🏠</span>
+      <span class="nav-label">Home</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('notes')" data-tab="notes">
+      <span class="nav-icon">💌</span>
+      <span class="nav-label">Notes</span>
+      <span class="notif-badge"></span>
+    </button>
+    <button class="nav-item" onclick="switchTab('gallery')" data-tab="gallery">
+      <span class="nav-icon">📸</span>
+      <span class="nav-label">Gallery</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('love')" data-tab="love">
+      <span class="nav-icon">💕</span>
+      <span class="nav-label">Love</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('mood')" data-tab="mood">
+      <span class="nav-icon">😊</span>
+      <span class="nav-label">Mood</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('settings')" data-tab="settings">
+      <span class="nav-icon">⚙️</span>
+      <span class="nav-label">Settings</span>
+    </button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
